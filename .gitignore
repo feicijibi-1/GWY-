@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# Personal backup exports (never commit user study backups)
+*备份*.json
+backup*.json

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1F1C19">
+  <meta name="description" content="岸途 · 公考备考管理系统 - 100%离线单文件版，涵盖行测职测、申论综应、错题间隔复盘、速算训练、学习日历与番茄专注。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="岸途 · 公考备考管理系统">
+  <meta property="og:description" content="零依赖纯离线单文件 HTML 公考备考工作台：行测模考可视化、艾宾浩斯错题复盘、申论采分对照高亮与打印、3步日历排期与专注时钟。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F1C19'/%3E%3Cpath d='M32 10L51 21V43L32 54L13 43V21L32 10Z' fill='none' stroke='%23E0B886' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 19L43 25.5V38.5L32 45L21 38.5V25.5L32 19Z' fill='%23E0B886' opacity='0.28'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23E0B886'/%3E%3C/svg%3E">
+  <title>岸途 · 公考备考管理系统</title>
+  <style>
+/*__CSS__*/
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 移动端侧栏遮罩 -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- 左侧导航栏 -->
+    <aside id="sidebar" class="sidebar" aria-label="主导航">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="21" height="21" fill="none">
+            <path d="M14 2.8L23.8 8.5V19.5L14 25.2L4.2 19.5V8.5L14 2.8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M14 7.8L19.4 11V17L14 20.2L8.6 17V11L14 7.8Z" fill="currentColor" opacity="0.24"/>
+            <circle cx="14" cy="14" r="2.6" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">岸途 · 公考系统</div>
+          <div class="brand-sub">离线精装版 · v2.2</div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn sidebar-close-btn" title="收起侧栏" aria-label="收起侧栏">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="功能模块"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-mini-countdown" id="sidebar-countdown" role="button" tabindex="0" title="管理考试倒计时">
+          <div class="mini-cd-top">
+            <span class="mini-cd-dot"></span>
+            <span class="mini-cd-label" id="sidebar-cd-name">2027国考</span>
+          </div>
+          <div class="mini-cd-value"><span id="sidebar-cd-days">--</span><small>天</small></div>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button id="btn-export-quick" class="sidebar-util-btn" title="导出备份 JSON（含截图）">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>备份</span>
+          </button>
+          <button id="btn-open-settings" class="sidebar-util-btn" title="系统设置与数据管理">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>设置</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <div class="main-area">
+      <!-- 顶部玻璃栏 -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle-btn" class="icon-btn" title="展开/收起导航" aria-label="展开或收起导航">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <h1 id="page-title" class="page-title">首页</h1>
+            <span id="page-subtitle" class="page-subtitle">让每一天的努力都看得见</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="topbar-cd-pill" class="topbar-pill countdown-pill" title="点击管理考试倒计时">
+            <span class="dot"></span>
+            <span id="topbar-cd-text">加载中...</span>
+          </button>
+
+          <button id="topbar-timer-pill" class="topbar-pill timer-pill" title="前往专注时钟" hidden>
+            <span class="pulse-dot"></span>
+            <span id="topbar-timer-text">25:00</span>
+          </button>
+
+          <button id="btn-quick-search" class="topbar-pill search-pill" title="快速跳转与搜索 (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span class="hide-sm">搜索 / 跳转</span>
+            <kbd class="hide-md">⌘K</kbd>
+          </button>
+
+          <button id="btn-theme-toggle" class="icon-btn" title="切换浅色/深色主题" aria-label="切换浅色/深色主题">
+            <span id="theme-icon" class="icon-slot"></span>
+          </button>
+
+          <button id="btn-settings-top" class="icon-btn" title="设置与数据备份" aria-label="设置与数据备份">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 示范数据提示条 -->
+      <div id="demo-banner" class="demo-banner" hidden>
+        <div class="demo-banner-text">
+          <span class="badge badge-warm">示范数据</span>
+          <span>当前为内置完整备考示例（数据仅存本机浏览器离线存储）。</span>
+        </div>
+        <div class="demo-banner-actions">
+          <button id="btn-clear-demo" class="btn btn-sm btn-outline">清空示范，开始我的备考</button>
+          <button id="btn-dismiss-demo" class="icon-btn btn-xs" title="暂时隐藏提示" aria-label="暂时隐藏提示">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 防丢数据 / 内置浏览器提醒条 -->
+      <div id="backup-alert-banner" class="backup-alert-banner" hidden>
+        <div class="demo-banner-text">
+          <span id="backup-alert-badge" class="badge badge-warning">备份提醒</span>
+          <span id="backup-alert-text"></span>
+        </div>
+        <div class="demo-banner-actions">
+          <button id="btn-backup-now" class="btn btn-sm btn-primary" hidden>立即导出备份</button>
+          <button id="btn-dismiss-backup-alert" class="icon-btn btn-xs" title="今日不再提醒" aria-label="关闭提醒">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 视图挂载点 -->
+      <main id="view-root" class="view-root" tabindex="-1"></main>
+    </div>
+
+    <!-- 手机端底部导航栏（<=680px 显示） -->
+    <nav id="mobile-tabbar" class="mobile-tabbar" aria-label="移动端主导航">
+      <button class="mtab-btn active" data-mtab="dashboard">
+        <span class="mtab-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+        <span>首页</span>
+      </button>
+      <button class="mtab-btn" data-mtab="focus">
+        <span class="mtab-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg></span>
+        <span>专注</span>
+      </button>
+      <button class="mtab-btn" data-mtab="xingce">
+        <span class="mtab-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span>
+        <span>行测</span>
+      </button>
+      <button class="mtab-btn" data-mtab="shenlun">
+        <span class="mtab-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+        <span>申论</span>
+      </button>
+      <button class="mtab-btn" data-mtab="more">
+        <span class="mtab-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>
+        <span>更多</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 打印专版挂载点（仅 @media print 显示） -->
+  <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+
+  <!-- 通用弹窗层 -->
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+
+  <!-- 全局 Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+
+  <!-- Toast 通知 -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script>
+/*__JS__*/
+  </script>
+</body>
+</html>
